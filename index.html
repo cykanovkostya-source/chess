@@ -1721,6 +1721,65 @@ body[data-perf="1"] .stage .brd {
   animation:bin 1s backwards;
 }
 
+
+/* ==========================================================================
+   СЕТКА И ВЫРАВНИВАНИЕ (единые размеры кнопок, ровные отступы)
+   ========================================================================== */
+:root { --h: 46px; --r: 14px; }
+
+/* вкладки меню: четыре равные колонки, названия не обрезаются */
+.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; overflow: visible; }
+.tabs button { min-height: var(--h); padding: 10px 2px; font-size: clamp(.78rem, 3.5vw, 1rem); text-align: center; }
+
+/* группы кнопок-«таблеток»: ровные колонки одинаковой высоты */
+.chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; }
+.chip { min-height: 44px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px 10px; line-height: 1.15; border-radius: var(--r); }
+#qk .chip, #sugs .chip { min-height: 0; display: inline-flex; padding: 6px 12px; border-radius: 999px; }
+#aiopt .lab:first-child { margin-top: 18px; }
+
+/* плитки выбора соперника и образцы досок */
+.tile { min-height: 112px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.sw { display: grid; grid-template-columns: repeat(4, 56px); gap: 12px; }
+
+/* кнопки панели партии и окна результата */
+.sm { min-height: var(--h); display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: var(--r); }
+.btn.g { min-height: 42px; }
+.go { min-height: 56px; }
+.btn:hover, .sm:hover { transform: translateY(-2px); }
+.btn:active, .sm:active { transform: translateY(1px) scale(.98); }
+
+/* верхняя панель игры: кнопка слева, логотип строго по центру, очки справа */
+.top { min-height: 62px; }
+#s-game .top { display: grid; grid-template-columns: 1fr auto 1fr; }
+#s-game .top .btn { justify-self: start; }
+#s-game .top .spill { justify-self: end; }
+
+/* полоски игроков и доска: ровные отступы, рамка доски не налезает */
+.pl { margin: 12px 0 0; }
+#bt { margin-top: 8px; }
+.pl.act .av { animation: avp 1.6s ease-in-out infinite; border-color: var(--gd); }
+@keyframes avp { 50% { box-shadow: 0 0 10px 1px #d8a94a99; } }
+
+/* полоска оценки под доской */
+.evb { position: relative; width: var(--s); max-width: 100%; height: 10px; margin-top: 14px; border-radius: 6px; background: #1b222d; border: 1px solid var(--gb); overflow: hidden; }
+.evb i { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; background: linear-gradient(90deg, #fbf7ea, #e5dcc4); transition: width .8s cubic-bezier(.3, .8, .2, 1); }
+
+/* окно результата: значок и ровные кнопки */
+.mi { font-size: 3rem; line-height: 1; margin-bottom: 6px; animation: mib .8s cubic-bezier(.3, 1.6, .5, 1) both; }
+@keyframes mib { from { transform: scale(0) rotate(-30deg); } }
+
+/* смена вкладок: панель въезжает с нужной стороны */
+.panel.dir-r.on { animation: panR .4s cubic-bezier(.2, .8, .2, 1) both; }
+.panel.dir-l.on { animation: panL .4s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes panR { from { opacity: 0; transform: translateX(30px); } }
+@keyframes panL { from { opacity: 0; transform: translateX(-30px); } }
+
+/* верхняя полоска игрока: отступ именно до доски */
+#tp { margin: 4px 0 12px; }
+
+/* подписи в кнопках не упираются в края */
+.chip { font-size: clamp(.84rem, 3.5vw, 1rem); padding: 8px 6px; overflow-wrap: anywhere; }
+
 </style></head><body data-t="0" data-glass="1" data-motion="1" data-mode="d">
 <svg width="0" height="0" style="position:absolute;overflow:hidden"><defs>
 <symbol id="P" viewBox="0 0 45 45"><circle cx="22.500" cy="12.200" r="5.100"/><rect x="15.800" y="17.300" width="13.400" height="3.300" rx="1.650"/><path d="M18.300 20.500h8.400c.6 4.600 3.300 7 5.300 11.600H13c2-4.600 4.700-7 5.300-11.600z"/><rect x="11.500" y="31.500" width="22" height="5.200" rx="2.200"/><path d="M9 40.500h27c0-2.300-.9-4-2.600-4H11.600C9.900 36.500 9 38.200 9 40.500z"/><path d="M19.500 9.800a3.300 3.300 0 0 1 2-1.900" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="2.200" stroke-linecap="round"/><path d="M19.200 23.500c-.8 2.800-2.200 5-3.500 7" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="2.200" stroke-linecap="round"/><path d="M26 23.500c.8 2.800 2.200 5 3.500 7" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="2.200" stroke-linecap="round"/></symbol>
@@ -1750,16 +1809,19 @@ body[data-perf="1"] .stage .brd {
 <div class="lab">Фон с фигурами</div><div class="chips" data-k="bg" data-num><button class="chip" data-v="1">Вкл</button><button class="chip" data-v="0">Выкл</button></div>
 <div class="lab">Подсветка ходов</div><div class="chips" data-k="dots" data-num><button class="chip" data-v="1">Вкл</button><button class="chip" data-v="0">Выкл</button></div>
 <div class="lab">Координаты</div><div class="chips" data-k="coords" data-num><button class="chip" data-v="1">Вкл</button><button class="chip" data-v="0">Выкл</button></div>
+<div class="lab">Скорость анимации</div><div class="chips" data-k="speed" data-num><button class="chip" data-v="0.7">Быстро</button><button class="chip" data-v="1">Обычно</button><button class="chip" data-v="1.5">Плавно</button></div>
+<div class="lab">Превращение пешки</div><div class="chips" data-k="autoq" data-num><button class="chip" data-v="0">Выбирать фигуру</button><button class="chip" data-v="1">Сразу в ферзя</button></div>
+<div class="lab">Громкость звука</div><div class="chips" data-k="vol" data-num><button class="chip" data-v="0.5">Тихо</button><button class="chip" data-v="1">Нормально</button><button class="chip" data-v="1.6">Громко</button></div>
 <div class="lab">Лёгкий режим (если лагает)</div><div class="chips" data-k="perf" data-num><button class="chip" data-v="0">Выкл</button><button class="chip" data-v="1">Вкл</button></div>
 <div class="lab">Звук</div><div class="chips" data-k="sound" data-num><button class="chip" data-v="1">Вкл</button><button class="chip" data-v="0">Выкл</button></div></div>
 <div class="panel g8" id="p-cmd"><input id="csr" placeholder="Поиск среди команд чата…" autocomplete="off"><div id="cl"></div></div></div></div>
 
 <div id="s-game" class="scr"><div class="top g8"><button class="btn g" id="menu">← Меню</button><div class="logo">Ладья</div><div class="spill"></div></div>
-<div class="gl"><div class="bc"><div class="pl g8" id="tp"></div><div class="bw"><svg class="brd" id="bd" viewBox="0 0 8 8"></svg><div id="pk"><div class="g8"></div></div></div><div class="pl g8" id="bt"></div></div>
+<div class="gl"><div class="bc"><div class="pl g8" id="tp"></div><div class="bw"><svg class="brd" id="bd" viewBox="0 0 8 8"></svg><div id="pk"><div class="g8"></div></div></div><div class="evb" id="evb" title="Оценка позиции"><i></i></div><div class="pl g8" id="bt"></div></div>
 <aside class="pnl g8"><div id="st"></div><div id="mv"></div>
 <div class="row"><button class="sm" id="hint">💡 Подсказка</button><button class="sm" id="undo">↶ Отмена</button><button class="sm" id="flip">⇅ Повернуть</button><button class="sm" id="drw">🤝 Ничья</button><button class="sm" id="res">🏳 Сдаться</button><button class="sm" id="pau">⏸ Пауза</button></div></aside></div></div>
 
-<div id="mod"><div class="box g8"><h2 id="mt"></h2><p id="mp"></p><div id="bk"></div><div class="row"><button class="sm" id="rv">Реванш</button><button class="sm" id="mm">В меню</button></div></div></div>
+<div id="mod"><div class="box g8"><div class="mi" id="mi"></div><h2 id="mt"></h2><p id="mp"></p><div id="bk"></div><div class="row"><button class="sm" id="rv">Реванш</button><button class="sm" id="mm">В меню</button></div></div></div>
 <button id="chatbtn" class="g8" aria-label="Чат с ботом">💬</button>
 <section id="chat" class="g8"><div class="ch"><div class="av">♞</div><b>Ладья-бот</b><button id="cx" aria-label="Закрыть">✕</button></div><div id="msgs"></div>
 <div id="qk"></div><div id="sugs"></div><form id="cf" autocomplete="off"><input id="cin" placeholder="Ход (e2e4) или /команда…" enterkeyhint="send"><button>➤</button></form></section>
@@ -2077,6 +2139,7 @@ const T0 = Date.now();
 const D = {
   opp: 'ai', lvl: 2, side: 'w', theme: 0, sound: 1, time: 0,
   glass: 1, motion: 1, dots: 1, coords: 1, bg: 1, perf: 0,
+  speed: 1, vol: 1, autoq: 0,
   mode: 'd', accent: '#d8a94a', fs: 16, style: 'b', think: 0, depth: 0
 };
 const ld = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } };
@@ -2153,8 +2216,17 @@ class Board {
       const u = g.querySelector('use');
       u.classList.add('drop');
       u.style.animationDelay = (i * 14) + 'ms';
+      // по окончании «падения» убираем класс: иначе при любом перемещении
+      // элемента в DOM браузер перезапустит анимацию и фигура станет невидимой
+      u.addEventListener('animationend', () => this.settle(u), { once: true });
     }
     return g;
+  }
+
+  /* снять анимацию появления (фигура уже на месте и должна быть видна) */
+  settle(u) {
+    u.classList.remove('drop');
+    u.style.animationDelay = '';
   }
 
   /* расставить фигуры заново (новая партия, отмена хода) */
@@ -2257,7 +2329,7 @@ class Board {
     const [tx, ty] = this.xy(m.t);
     const dist = Math.hypot(tx - fx, ty - fy);
     const quick = !!(opts && opts.quick);
-    const dur = quick ? 120 : Math.round(Math.min(560, 220 + dist * 60));
+    const dur = quick ? 120 : Math.round(Math.min(560, 220 + dist * 60) * (cfg.speed || 1));
     const knight = el.dataset.t === 'N';
 
     P[m.t] = id;
@@ -2267,6 +2339,7 @@ class Board {
       el.querySelector('use').setAttribute('href', '#' + m.p);
       setTimeout(() => { this.burst(m.t, { gold: true }); this.squash(el); }, dur);
     }
+    this.settle(el.querySelector('use'));             // не даём анимации появления перезапуститься
     this.pg.appendChild(el);                          // поверх остальных
     el.style.transform = 'translate(' + tx + 'px,' + ty + 'px)';
     if (!quick) this.slide(el, fx, fy, tx, ty, dur, knight);
@@ -2299,6 +2372,7 @@ class Board {
   /* взятая фигура «рассыпается» */
   shatter(ce, sq, delay) {
     const when = Math.round(delay * .6);
+    ce.classList.add('gone');                 // метка «уже взята» (для проверок и логики)
     const u = ce.querySelector('use');
     const color = ce.classList.contains('w') ? '#fbf7ea' : '#4a5361';
     if (u && u.animate) {
@@ -2429,7 +2503,7 @@ function snd(freq) {
     const g = ac.createGain();
     o.frequency.value = freq;
     o.type = 'triangle';
-    g.gain.setValueAtTime(.15, ac.currentTime);
+    g.gain.setValueAtTime(.15 * (cfg.vol || 1), ac.currentTime);
     g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .12);
     o.connect(g);
     g.connect(ac.destination);
@@ -2483,11 +2557,18 @@ document.addEventListener('click', e => {
   syncUI();
 });
 
-/* вкладки меню */
+/* вкладки меню: панель «въезжает» с той стороны, куда мы переходим */
 $$('.tabs button').forEach(b => {
   b.onclick = () => {
-    $$('.tabs button').forEach(x => x.classList.toggle('on', x === b));
-    $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + b.dataset.tab));
+    const tabs = $$('.tabs button');
+    const from = tabs.findIndex(x => x.classList.contains('on'));
+    const to = tabs.indexOf(b);
+    tabs.forEach(x => x.classList.toggle('on', x === b));
+    $$('.panel').forEach(p => {
+      p.classList.remove('dir-l', 'dir-r');
+      if (p.id === 'p-' + b.dataset.tab && from !== to) p.classList.add(to > from ? 'dir-r' : 'dir-l');
+      p.classList.toggle('on', p.id === 'p-' + b.dataset.tab);
+    });
     if (b.dataset.tab === 'prof') renderProf();
     if (b.dataset.tab === 'cmd') renderCmds('');
   };
@@ -2776,8 +2857,18 @@ function renderStatus() {
   }
 }
 
+/* полоска оценки: показывает, у кого перевес */
+function renderEval() {
+  const bar = $('#evb');
+  if (!bar) return;
+  const v = ev(cur);
+  bar.firstElementChild.style.width = Math.round(50 + 50 * Math.tanh(v / 500)) + '%';
+  bar.title = 'Оценка: ' + (v > 0 ? '+' : '') + (v / 100).toFixed(1);
+}
+
 function refresh() {
   renderMarks();
+  renderEval();
   renderStrips();
   renderMoves();
   renderStatus();
@@ -2817,6 +2908,7 @@ function end(title, text, winner, delay) {
 
 function fin(title, text, a, res, delay) {
   setTimeout(() => {
+    $('#mi').textContent = res === 'w' ? '🏆' : res === 'd' ? '🤝' : res === 'l' ? '😔' : (/Мат|Время|Сдача/.test(title) ? '♚' : '🤝');
     $('#mt').textContent = title;
     $('#mp').textContent = text;
     $('#bk').innerHTML = a
@@ -2917,6 +3009,10 @@ async function botTurn() {
 function tryMove(i, quick) {
   const ms = tg.filter(m => m.t === i);
   if (!ms.length) return false;
+  if (ms[0].p && cfg.autoq) {                       // включено «сразу в ферзя»
+    play(ms.find(m => m.p === 'Q'), quick ? { quick: true } : undefined);
+    return true;
+  }
   if (ms[0].p) {                                    // превращение — спрашиваем фигуру
     const w = cur.turn;
     $('#pk div').innerHTML = ['Q', 'R', 'B', 'N'].map(t => '<button data-p="' + t + '">' + pcs(t, w) + '</button>').join('');
@@ -2963,6 +3059,7 @@ bd.svg.addEventListener('pointerdown', e => {
     const el = bd.el(i);
     if (el) {
       try { bd.svg.setPointerCapture(e.pointerId); } catch (_) { }
+      bd.settle(el.querySelector('use'));
       bd.pg.appendChild(el);
       drg = { el, i, moved: false, x: e.clientX, y: e.clientY };
     }
@@ -3141,7 +3238,7 @@ C('sound','Вид','Звук: /sound on|off',a=>tog('sound',a,'Звук'));C('mu
 C('glass','Вид','Стеклянный эффект',a=>tog('glass',a,'Стекло'));C(['motion','anim'],'Вид','Анимации',a=>tog('motion',a,'Анимации'));C('reduce','Вид','Отключить анимации',()=>set('motion',0,'Анимации выключены.'));
 C('dots','Вид','Подсветка ходов',a=>tog('dots',a,'Подсветка ходов'));C('coords','Вид','Координаты на доске',a=>tog('coords',a,'Координаты'));C('bg','Вид','Фон с фигурами',a=>tog('bg',a,'Фон'));
 C('bigger','Вид','Крупнее интерфейс',()=>set('fs',Math.min(22,cfg.fs+1),'Размер: '+Math.min(22,cfg.fs+1)));C('smaller','Вид','Мельче интерфейс',()=>set('fs',Math.max(13,cfg.fs-1),'Размер: '+Math.max(13,cfg.fs-1)));C('fontreset','Вид','Размер по умолчанию',()=>set('fs',16,'Размер: 16'));
-C(['fullscreen','fs'],'Вид','Полный экран',()=>{const d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen&&d.documentElement.requestFullscreen();return'Переключаю полный экран.'});
+C(['fullscreen','fs'],'Вид','Полный экран',()=>{const d=document;try{if(d.fullscreenElement)d.exitFullscreen().catch(()=>{});else if(d.documentElement.requestFullscreen)d.documentElement.requestFullscreen().catch(()=>{})}catch(e){}return'Переключаю полный экран.'});
 C('dark','Вид','Тёмное оформление',()=>set('mode','d','Тёмная тема.'));C('light','Вид','Светлое оформление',()=>set('mode','l','Светлая тема.'));
 C('accent','Вид','Цвет акцента: /accent #ff7a00',a=>{const v=(a[0]||'').replace(/^(?=[0-9a-f]{3,6}$)/i,'#');return v&&CSS.supports('color',v)?set('accent',v,'Акцент изменён.'):'Пример: /accent #ff7a00 или /accent orange'});
 C(['score','points','pts'],'Профиль','Ваши очки',()=>'★ '+prof.pts+' очков · уровень '+lvOf(prof.pts)+' ('+rankOf(prof.pts)+').\nЗа победу над ботом: 40 + 15×уровень + бонусы.');
@@ -3180,13 +3277,16 @@ C('about','Утилиты','О приложении',()=>'Ладья — офл�
 C('timer','Утилиты','Таймер: /timer 30 (секунд)',a=>{const n=Math.min(3600,+a[0]||0);if(!n)return'Пример: /timer 30';setTimeout(()=>{toast('⏰ Таймер: '+n+' с');say('⏰ Прошло '+n+' с.')},n*1000);return'Таймер на '+n+' с запущен.'});
 C('note','Утилиты','Записать заметку',(a,r)=>{if(!r)return'Пример: /note сыграть Be3';prof.notes.push(r);saveP();return'Записано ('+prof.notes.length+').'});
 C('notes','Утилиты','Показать заметки',()=>prof.notes.map((n,i)=>(i+1)+'. '+n).join('\n')||'Заметок нет.');C('clearnotes','Утилиты','Удалить заметки',()=>{prof.notes=[];saveP();return'Заметки удалены.'});
-C(['share','copy'],'Утилиты','Скопировать FEN и ходы',G1(()=>{try{navigator.clipboard.writeText(fen()+'\n'+pgn());return'Скопировано.'}catch(e){return fen()}}));
+C(['share','copy'],'Утилиты','Скопировать FEN и ходы',G1(()=>{try{return navigator.clipboard.writeText(fen()+'\n'+pgn()).then(()=>'Скопировано.',()=>fen())}catch(e){return fen()}}));
 C('clear','Утилиты','Очистить чат',()=>{msgs.innerHTML='';return null});
 const fx=(c,ms)=>{bd.svg.classList.remove(c);void bd.svg.getBoundingClientRect();bd.svg.classList.add(c);setTimeout(()=>bd.svg.classList.remove(c),ms)};
 C('shake','Эффекты','Тряска доски',()=>{fx('shk',700);return'Бр-р-р!'});C('spin','Эффекты','Вращение доски',()=>{fx('spn',1100);return'Кручу!'});C(['party','confetti'],'Эффекты','Конфетти',()=>{confetti();return'🎉'});
 C('zoom','Эффекты','Увеличить доску',()=>{bd.svg.classList.toggle('zm');return'Масштаб переключён.'});C('wobble','Эффекты','Фигуры качаются',()=>{bd.pg.classList.add('wob');setTimeout(()=>bd.pg.classList.remove('wob'),1000);return'Ух!'});
 C('disco','Эффекты','Диско-темы',()=>{const t=cfg.theme;let i=0;const h=setInterval(()=>{document.body.dataset.t=i++%4;if(i>12){clearInterval(h);document.body.dataset.t=t}},180);return'🕺'});
 C(['perf','lite'],'Вид','Лёгкий режим (без размытия и фона)',a=>tog('perf',a,'Лёгкий режим'));
+C('speed','Вид','Скорость анимации: /speed быстро|обычно|плавно',a=>{const m={'быстро':.7,'fast':.7,'обычно':1,'normal':1,'плавно':1.5,'slow':1.5}[(a[0]||'').toLowerCase()];return m?set('speed',m,'Скорость анимации изменена.'):'Варианты: быстро, обычно, плавно.'});
+C('autoq','Вид','Сразу превращать пешку в ферзя',a=>tog('autoq',a,'Авто-ферзь'));
+C(['volume','vol'],'Вид','Громкость: /volume тихо|нормально|громко',a=>{const m={'тихо':.5,'low':.5,'нормально':1,'normal':1,'громко':1.6,'high':1.6}[(a[0]||'').toLowerCase()];return m?set('vol',m,'Громкость изменена.'):'Варианты: тихо, нормально, громко.'});
 /* разговор */
 const NLP=[[/привет|здравств|хай|добр(ый|ое)/i,()=>R(['Привет! Напишите ход или /help.','Здравствуйте! Сыграем?'])],[/как дела|как ты/i,()=>'Отлично — считаю варианты. А у вас?'],[/спасибо|благодар/i,()=>'Пожалуйста!'],[/пока|до свидан/i,()=>'До встречи!'],[/кто ты|как тебя зовут/i,()=>'Я Ладья-бот: играю, подсказываю и понимаю '+CMD.length+' команд.'],[/помо|умеешь|команд/i,()=>CMAP.help.f([])],[/шутк|анекдот/i,()=>R(JOKES)],[/совет/i,()=>R(TIPS)],[/очк|счёт|счет/i,()=>CMAP.score.f([])],[/подсказ/i,()=>CMAP.hint.f([])],[/нов(ая|ую) (игр|парт)/i,()=>CMAP.new.f([])],[/отмен|верни ход/i,()=>CMAP.undo.f([])],[/сдаюсь|сдаться/i,()=>CMAP.resign.f([])],[/ничь/i,()=>CMAP.draw.f([])],[/оцен|кто выигрывает|позици/i,()=>CMAP.eval.f([])],[/лучший ход|что сыграть|как ходить/i,()=>CMAP.best.f([])],[/сложн|уровень/i,()=>'Уровень бота: '+LN[cfg.lvl-1]+'. Команды: /easy /medium /hard /master']];
 function handle(raw){raw=raw.trim();if(!raw)return;addMsg(raw,'me');hin.push(raw);if(raw[0]==='/'||raw[0]==='!'){const[n,...a]=raw.slice(1).trim().split(/\s+/),c=CMAP[(n||'').toLowerCase()];if(!c){const s=CMD.filter(x=>x.n.startsWith((n||'').toLowerCase().slice(0,2))).slice(0,5).map(x=>'/'+x.n).join(' ');say('Не знаю команды /'+n+'.'+(s?' Возможно: '+s:' Попробуйте /help.'));return}Promise.resolve().then(()=>c.f(a,a.join(' '))).then(r=>{if(r)say(r.pre||r,r.pre?'pre':'')}).catch(e=>say('Ошибка команды: '+e.message));return}
@@ -3246,5 +3346,9 @@ addEventListener('error', e => {
   console.error(e.error || e.message);
   if (thinking || busy) { thinking = false; busy = false; try { refresh(); } catch (_) { } }
 });
+
+
+/* необработанные обещания (буфер обмена, полный экран и т.п.) не должны ломать игру */
+addEventListener('unhandledrejection', e => { console.warn(e.reason); e.preventDefault(); });
 
 </script></body></html>
